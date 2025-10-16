@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<AssemblyVersion>1.0.0.*</AssemblyVersion>
+		<Deterministic>false</Deterministic>
+		<SignAssembly>True</SignAssembly>
+		<AssemblyOriginatorKeyFile>KMA.snk</AssemblyOriginatorKeyFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EtriccAbstractions" Version="1.0.18" />
+		<PackageReference Include="StrongNamer" Version="0.2.5" />
+		<PackageReference Include="TiliaLightAbstractions" Version="0.25.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="metadata.ini">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+	<Target Name="CustomTargetName" AfterTargets="publish">
+		<ZipDirectory Overwrite="true" SourceDirectory="$(PublishDir)" DestinationFile="$(PublishDir)\..\$(projectname).zip" />
+	</Target>
+</Project>
